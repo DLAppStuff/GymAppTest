@@ -13,6 +13,7 @@ import {
 } from 'chart.js';
 import { Chart } from 'react-chartjs-2';
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
+import { fxTooltip } from './fx/chartTheme';
 
 // The generic <Chart> component needs the controllers registered (not just the
 // elements). Production builds tree-shake away anything unregistered, so
@@ -33,8 +34,8 @@ ChartJS.register(
 // bars (left axis, counts) and run distance as a line (right axis, km). `data`
 // comes from getMonthlyTrends() in App.js: [{ label, workouts, runs, km, activities }].
 export default function MonthlyTrends({ data, isDarkMode }) {
-  const textColor = isDarkMode ? '#e4e4e7' : '#27272a';
-  const gridColor = isDarkMode ? '#3f3f46' : '#e4e4e7';
+  const textColor = isDarkMode ? '#d9c9b2' : '#27272a';
+  const gridColor = isDarkMode ? 'rgba(244,195,90,0.10)' : '#e4e4e7';
   const orange = isDarkMode ? '#f97316' : '#ea580c';
   const blue = isDarkMode ? '#38bdf8' : '#0ea5e9';
   const green = isDarkMode ? '#34d399' : '#16a34a';
@@ -100,7 +101,7 @@ export default function MonthlyTrends({ data, isDarkMode }) {
         position: 'bottom',
         labels: { color: textColor, boxWidth: 12, padding: 16 },
       },
-      tooltip: { mode: 'index', intersect: false },
+      tooltip: { mode: 'index', intersect: false, ...fxTooltip(isDarkMode) },
     },
     scales: {
       y: {

@@ -1,0 +1,345 @@
+/* ==========================================================================
+   GymGenius · Dark Fantasy "Forge" theme
+   --------------------------------------------------------------------------
+   A purely visual layer. Everything is scoped to `html.fx`, which App.js sets
+   together with `.dark`. Light mode and all app logic are untouched.
+   It re-skins the hard-coded zinc dark utilities used across App.js, so the
+   screens change look without their markup or behaviour changing.
+   ========================================================================== */
+
+.fx {
+  --fx-ember: #f97316;
+  --fx-ember-soft: #f59e4b;
+  --fx-ember-glow: #ffb877;
+  --fx-gold: #f4c35a;
+  --fx-gold-deep: #c99a45;
+  --fx-gold-soft: #ffe3a3;
+  --fx-night: #0b0a10;
+  --fx-panel-top: #1c1726;
+  --fx-panel-bottom: #120f1a;
+  --fx-raised: #221b2c;
+  --fx-parchment: #ece4d0;
+  --fx-mist: #b3a99c;
+  --fx-line: rgba(244, 195, 90, 0.16);
+  --fx-line-strong: rgba(249, 115, 22, 0.38);
+
+  /* shadcn tokens, re-tuned */
+  --background: 250 23% 5%;
+  --foreground: 42 40% 87%;
+  --card: 265 22% 10%;
+  --card-foreground: 42 40% 87%;
+  --popover: 265 22% 10%;
+  --popover-foreground: 42 40% 87%;
+  --secondary: 270 15% 16%;
+  --muted: 270 15% 16%;
+  --muted-foreground: 32 14% 66%;
+  --accent: 270 15% 18%;
+  --accent-foreground: 42 40% 90%;
+  --border: 41 87% 65% / 0.16;
+  --input: 25 95% 53% / 0.3;
+  --ring: 25 95% 53%;
+  --brand: 25 95% 53%;
+  --run: 199 89% 60%;
+  --activity: 255 92% 76%;
+}
+
+/* ---------- Typography -------------------------------------------------- */
+.fx h1, .fx h2, .fx h3,
+.fx .fx-display {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  letter-spacing: 0.02em;
+}
+.fx h3 { font-weight: 700; }
+.fx .tabular-nums, .fx .fx-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- App background ---------------------------------------------- */
+.fx .app-bg-dark {
+  background-color: var(--fx-night);
+  background-image:
+    radial-gradient(120% 50% at 50% -6%, rgba(122, 45, 12, 0.55) 0%, rgba(20, 13, 16, 0.6) 45%, transparent 70%),
+    radial-gradient(70% 40% at 100% 0%, rgba(244, 195, 90, 0.06) 0%, transparent 55%),
+    radial-gradient(70% 50% at 0% 100%, rgba(249, 115, 22, 0.07) 0%, transparent 60%);
+  background-attachment: fixed;
+  color: var(--fx-parchment);
+}
+
+/* ---------- Panels (Card + zinc dark surfaces) -------------------------- */
+.fx .fx-card,
+.fx .bg-zinc-900,
+.fx .bg-zinc-800\/50 {
+  background: linear-gradient(180deg, var(--fx-panel-top), var(--fx-panel-bottom));
+  border-color: var(--fx-line);
+}
+.fx .fx-card { position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+.fx .fx-card.bg-zinc-800 { background: linear-gradient(180deg, var(--fx-panel-top), var(--fx-panel-bottom)); }
+
+/* forged corner rivets: small gold brackets top-left and bottom-right */
+.fx .fx-card::before,
+.fx .fx-card::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--fx-gold-deep);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.fx .fx-card::before { top: 5px; left: 5px; border-right: 0; border-bottom: 0; border-top-left-radius: 5px; }
+.fx .fx-card::after { bottom: 5px; right: 5px; border-left: 0; border-top: 0; border-bottom-right-radius: 5px; }
+/* nested cards (e.g. inside an exercise card) stay plain */
+.fx .fx-card .fx-card::before, .fx .fx-card .fx-card::after { display: none; }
+
+.fx .border-zinc-800 { border-color: var(--fx-line); }
+.fx .border-zinc-700, .fx .border-zinc-600 { border-color: var(--fx-line-strong); }
+
+.fx .bg-zinc-800 { background-color: var(--fx-raised); }
+.fx .bg-zinc-700 { background-color: #2b2236; }
+.fx .hover\:bg-zinc-700:hover, .fx .hover\:bg-zinc-600:hover { background-color: #352a42; }
+
+.fx .text-zinc-100, .fx .text-zinc-200 { color: var(--fx-parchment); }
+.fx .text-zinc-300, .fx .text-zinc-400, .fx .text-zinc-500 { color: var(--fx-mist); }
+
+/* ---------- Buttons ------------------------------------------------------ */
+.fx button { -webkit-tap-highlight-color: transparent; }
+/* primary actions ("Add set", "Log run", ...) become glowing ember buttons */
+.fx .bg-zinc-700.text-white,
+.fx button.bg-brand,
+.fx .bg-primary {
+  background: linear-gradient(180deg, #fb923c, #c2410c);
+  color: #1b0d05;
+  font-weight: 600;
+  border: 0;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.fx .bg-zinc-700.text-white:hover,
+.fx button.bg-brand:hover,
+.fx .bg-primary:hover { filter: brightness(1.08); background: linear-gradient(180deg, #fb923c, #c2410c); }
+.fx button:active:not(:disabled) { transform: scale(0.97); }
+
+/* ---------- Inputs ------------------------------------------------------- */
+.fx input:not([type='checkbox']):not([type='file']):not([type='radio']),
+.fx select, .fx textarea {
+  background-color: rgba(0, 0, 0, 0.32);
+  border-color: var(--fx-line-strong);
+  color: var(--fx-parchment);
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+.fx input:focus, .fx select:focus, .fx textarea:focus,
+.fx input:focus-visible {
+  outline: none;
+  border-color: var(--fx-ember);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2), 0 0 18px rgba(249, 115, 22, 0.2);
+}
+.fx input::placeholder { color: rgba(179, 169, 156, 0.6); }
+.fx input[type='date']::-webkit-calendar-picker-indicator { filter: invert(0.75) sepia(1) saturate(3) hue-rotate(-15deg); }
+
+/* ---------- Popovers / combobox / settings sheet (portals) -------------- */
+.fx [role='listbox'], .fx [role='menu'], .fx [role='dialog'],
+.fx [data-radix-popper-content-wrapper] > div {
+  border-color: var(--fx-line-strong) !important;
+}
+.fx [role='dialog'] { background: linear-gradient(180deg, #1f1828, #110e18) !important; }
+.fx [cmdk-item][data-selected='true'], .fx [cmdk-item][aria-selected='true'],
+.fx [role='option'][data-highlighted] { background: rgba(249, 115, 22, 0.2); color: var(--fx-gold-soft); }
+
+/* ---------- Accordion (exercise "Add set" sections) --------------------- */
+.fx [data-state='open'] > h3 > button[data-state='open'] { color: var(--fx-gold-soft); }
+
+/* ---------- The Forge (StatsHero in fantasy mode) ----------------------- */
+.fx .fx-forge {
+  background: linear-gradient(160deg, #2a1410 0%, #170e12 60%, #120c12 100%) !important;
+  border-color: rgba(249, 115, 22, 0.35) !important;
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.fx .fx-forge-label { color: #f5b98a; letter-spacing: 0.28em; }
+.fx .fx-forge-big {
+  font-family: 'Cinzel', serif;
+  color: #ffe3c2;
+  text-shadow: 0 0 24px rgba(249, 115, 22, 0.55);
+}
+.fx .fx-forge-stat {
+  background: rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  backdrop-filter: none !important;
+}
+.fx .fx-forge-stat p:first-of-type { font-family: 'Cinzel', serif; }
+.fx .fx-forge-glow {
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28), transparent 70%) !important;
+  filter: none !important;
+  animation: fx-breathe 4s ease-in-out infinite;
+}
+
+/* ---------- Campaign log (workout heatmap) ------------------------------ */
+.fx .fx-heat-gym {
+  background: radial-gradient(circle at 40% 30%, #fb923c, #c2410c) !important;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.45) !important;
+}
+.fx .fx-heat-run {
+  background: radial-gradient(circle at 40% 30%, #7dd3fc, #0284c7) !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.4) !important;
+}
+.fx .fx-heat-today { box-shadow: 0 0 0 2px var(--fx-gold), 0 0 14px rgba(244, 195, 90, 0.55) !important; }
+
+/* ---------- Bottom navigation ------------------------------------------- */
+.fx .fx-nav {
+  background: rgba(14, 12, 20, 0.92);
+  border-top: 1px solid var(--fx-line-strong);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
+}
+.fx .fx-nav::before {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fx-ember), transparent);
+}
+.fx .fx-nav-item { position: relative; color: #8f8578; }
+.fx .fx-nav-item > span { transition: background 0.3s, box-shadow 0.3s, transform 0.3s; }
+.fx .fx-nav-active { color: var(--fx-ember-glow); }
+.fx .fx-nav-active > span {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.28), rgba(249, 115, 22, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.45), 0 0 16px rgba(249, 115, 22, 0.35);
+  transform: translateY(-2px);
+}
+.fx .fx-nav-active > span svg { filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.9)); }
+.fx .fx-nav-active::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  transform: rotate(45deg);
+  background: var(--fx-gold-soft);
+  box-shadow: 0 0 8px var(--fx-ember);
+  animation: fx-gem-in 0.35s ease-out;
+}
+@keyframes fx-gem-in { from { opacity: 0; transform: translateY(6px) rotate(45deg) scale(0.4); } to { opacity: 1; transform: rotate(45deg); } }
+
+/* ---------- Section divider --------------------------------------------- */
+.fx-divider { display: flex; align-items: center; gap: 0.75rem; }
+.fx-divider::before, .fx-divider::after { content: ''; flex: 1; height: 1px; }
+.fx-divider::before { background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.6)); }
+.fx-divider::after { background: linear-gradient(90deg, rgba(249, 115, 22, 0.6), transparent); }
+
+/* ---------- Charts (Chart.js draws on canvas; colours set in JS) -------- */
+.fx canvas { filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.12)); }
+
+/* ---------- Ambient embers ----------------------------------------------- */
+.fx-embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.fx-ember {
+  position: absolute;
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--fx-ember-soft);
+  box-shadow: 0 0 6px var(--fx-ember);
+  opacity: 0;
+  animation: fx-rise linear infinite;
+}
+.fx-ember:nth-child(3n) { background: var(--fx-gold); box-shadow: 0 0 6px var(--fx-gold); }
+
+/* ---------- Tap magic + forge strike ------------------------------------- */
+.fx-ripple {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--fx-ember-soft, #f59e4b);
+  pointer-events: none;
+  z-index: 9999;
+  animation: fx-ripple 0.55s ease-out forwards;
+}
+.fx-ripple-big { border-width: 2px; border-color: var(--fx-gold, #f4c35a); animation-duration: 0.7s; }
+.fx-spark {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  transform: rotate(45deg);
+  background: #ffd2a8;
+  box-shadow: 0 0 6px #f97316;
+  pointer-events: none;
+  z-index: 9999;
+  animation: fx-spark 0.6s ease-out forwards;
+}
+.fx-ember-shot {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3e0, #fb923c 60%, #c2410c);
+  box-shadow: 0 0 8px rgba(249, 115, 22, 0.9);
+  pointer-events: none;
+  z-index: 9999;
+}
+.fx-ember-shot.fx-gold {
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, #fffbe8, #f4c35a 60%, #a8741f);
+  box-shadow: 0 0 10px rgba(244, 195, 90, 0.95);
+}
+.fx-burst-banner {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  color: #ffe3a3;
+  text-shadow: 0 0 24px rgba(249, 115, 22, 0.8), 0 0 4px rgba(0, 0, 0, 0.8);
+  padding: 1.4rem 3rem;
+  background: radial-gradient(closest-side, rgba(11, 10, 16, 0.92), rgba(11, 10, 16, 0.6) 60%, transparent);
+  animation: fx-banner 2s ease-out forwards;
+}
+.fx-burst-sub {
+  display: block;
+  margin-top: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: #f5b98a;
+}
+
+/* hero flares when a set is forged */
+.fx .fx-forge-pulse { animation: fx-pulse 0.9s ease-out; }
+
+/* screen transition */
+.fx [role='tabpanel'][data-state='active'] { animation: fx-enter 0.45s ease-out both; }
+.fx [role='tabpanel'][data-state='active'] .fx-card { animation: fx-rise-in 0.5s ease-out both; }
+.fx [role='tabpanel'][data-state='active'] .fx-card .fx-card { animation: none; }
+
+@keyframes fx-rise { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 0.9; } 100% { transform: translateY(-105vh); opacity: 0; } }
+@keyframes fx-ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(7); opacity: 0; } }
+@keyframes fx-spark { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: var(--dx) var(--dy); } }
+@keyframes fx-pulse { 0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.75); } 100% { box-shadow: 0 0 0 26px rgba(249, 115, 22, 0); } }
+@keyframes fx-breathe { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes fx-enter { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes fx-rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fx-banner {
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(0.8); }
+  18% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+  72% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1); }
+}
+
+/* ---------- Respect reduced motion --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx *, .fx *::before, .fx *::after { animation: none !important; transition: none !important; }
+  .fx-embers, .fx-ripple, .fx-spark, .fx-ember-shot, .fx-burst-banner { display: none !important; }
+}

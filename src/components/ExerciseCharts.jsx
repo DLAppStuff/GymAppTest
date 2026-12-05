@@ -11,6 +11,7 @@ import {
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { format } from 'date-fns';
+import { fxTooltip } from './fx/chartTheme';
 
 ChartJS.register(
   CategoryScale,
@@ -75,8 +76,8 @@ const ExerciseCharts = ({
             const point = volumeData.find(d => d.date === date);
             return point ? point[secondaryKey] : null;
           }),
-          borderColor: isDarkMode ? '#a1a1aa' : '#52525b',
-          backgroundColor: isDarkMode ? '#a1a1aa' : '#52525b',
+          borderColor: isDarkMode ? '#f4c35a' : '#52525b',
+          backgroundColor: isDarkMode ? '#f4c35a' : '#52525b',
           yAxisID: 'y1',
           tension: 0.3,
           pointRadius: 4,
@@ -100,6 +101,7 @@ const ExerciseCharts = ({
       tooltip: {
         mode: 'index',
         intersect: false,
+        ...fxTooltip(isDarkMode),
       },
     },
     scales: {
@@ -110,14 +112,14 @@ const ExerciseCharts = ({
         title: {
           display: true,
           text: primaryAxisLabel,
-          color: isDarkMode ? '#e4e4e7' : '#27272a',
+          color: isDarkMode ? '#d9c9b2' : '#27272a',
         },
         max: getMaxValue(weightData, primaryKey),
         grid: {
-          color: isDarkMode ? '#3f3f46' : '#e4e4e7',
+          color: isDarkMode ? 'rgba(244,195,90,0.10)' : '#e4e4e7',
         },
         ticks: {
-          color: isDarkMode ? '#e4e4e7' : '#27272a',
+          color: isDarkMode ? '#d9c9b2' : '#27272a',
         },
       },
       ...(hideVolume ? {} : {
@@ -128,22 +130,22 @@ const ExerciseCharts = ({
           title: {
             display: true,
             text: secondaryAxisLabel,
-            color: isDarkMode ? '#d4d4d8' : '#52525b',
+            color: isDarkMode ? '#c9b8a6' : '#52525b',
           },
           grid: {
             drawOnChartArea: false,
           },
           ticks: {
-            color: isDarkMode ? '#d4d4d8' : '#52525b',
+            color: isDarkMode ? '#c9b8a6' : '#52525b',
           },
         },
       }),
       x: {
         grid: {
-          color: isDarkMode ? '#3f3f46' : '#e4e4e7',
+          color: isDarkMode ? 'rgba(244,195,90,0.10)' : '#e4e4e7',
         },
         ticks: {
-          color: isDarkMode ? '#e4e4e7' : '#27272a',
+          color: isDarkMode ? '#d9c9b2' : '#27272a',
         },
       },
     },

@@ -17,7 +17,7 @@ const NAV_ITEMS = [
 
 export default function BottomNav({ currentTab, onChange }) {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/80 backdrop-blur-xl pb-safe">
+    <nav className="fx-nav fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/80 backdrop-blur-xl pb-safe">
       <div className="mx-auto flex max-w-6xl items-stretch justify-around px-1">
         {NAV_ITEMS.map(({ value, label, icon: Icon }) => {
           const active = currentTab === value;
@@ -29,7 +29,8 @@ export default function BottomNav({ currentTab, onChange }) {
               aria-current={active ? 'page' : undefined}
               aria-label={label}
               className={cn(
-                'flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors',
+                'fx-nav-item flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors',
+                active && 'fx-nav-active',
                 active ? 'text-brand' : 'text-muted-foreground hover:text-foreground'
               )}
             >

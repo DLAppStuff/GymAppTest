@@ -23,6 +23,11 @@ import {
   SheetTrigger,
 } from "./components/ui/sheet";
 import "./styles/globals.css";
+import "./styles/fantasy.css";
+import "@fontsource/cinzel/500.css";
+import "@fontsource/cinzel/700.css";
+import FxLayer from './components/fx/FxLayer';
+import { forgeStrike, newRecord } from './components/fx/magic';
 import { format } from 'date-fns';
 import Auth from './components/Auth';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
@@ -221,9 +226,9 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
   // Add dark mode effect
   useEffect(() => {
     if (isDarkMode) {
-      document.documentElement.classList.add('dark');
+      document.documentElement.classList.add('dark', 'fx');
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove('dark', 'fx');
     }
   }, [isDarkMode]);
 
@@ -509,6 +514,12 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
         }
       };
     });
+
+    // Fantasy theme effects (decorative only). A record only counts when it
+    // beats an earlier PR, not on an exercise's very first set.
+    const prValue = exercises[exerciseName]?.isBodyweight ? Number(reps) : Number(weight);
+    if (prs[exerciseName] && prValue > prs[exerciseName].weight) newRecord(exerciseName);
+    else forgeStrike();
   };
 
   const deleteSet = (exerciseName, setIndex) => {
@@ -544,6 +555,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
     setRuns((prev) =>
       [...prev, entry].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
     );
+    forgeStrike();
   };
 
   const handleDeleteRun = (index) => {
@@ -572,6 +584,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
     setActivities((prev) =>
       [...prev, entry].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
     );
+    forgeStrike();
   };
 
   const handleDeleteActivity = (id) => {
@@ -888,6 +901,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
         );
       });
       setNewWeight('');
+      forgeStrike({ embers: 10 });
     }
   };
 
@@ -934,7 +948,8 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
       .map((a) => a.date);
 
   return (
-    <div className={`p-4 max-w-6xl mx-auto min-h-screen content-pad-bottom ${isDarkMode ? 'app-bg-dark text-zinc-100' : 'app-bg-light text-zinc-900'}`}>
+    <div className={`relative p-4 max-w-6xl mx-auto min-h-screen content-pad-bottom ${isDarkMode ? 'app-bg-dark text-zinc-100' : 'app-bg-light text-zinc-900'}`}>
+      <FxLayer enabled={isDarkMode} />
       <input
         type="file"
         id="import"
@@ -942,9 +957,17 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
         accept=".json"
         onChange={handleImport}
       />
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-xl font-bold tracking-tight">
-          Gym<span className="text-brand">Genius</span>
+      <div className="relative z-[1] flex justify-between items-center mb-4">
+        <h1 className="flex items-center gap-2 text-xl font-bold tracking-tight">
+          {isDarkMode && (
+            // Crossed-hammers crest, shown in the dark fantasy theme only.
+            <svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true">
+              <path d="M13 1 24 5v9c0 7-5 11.5-11 13C7 25.5 2 21 2 14V5z" fill="rgba(249,115,22,.12)" stroke="#c99a45" strokeWidth="1.4" />
+              <path d="M8.5 9.5 17.5 18.5M17.5 9.5 8.5 18.5" stroke="#f59e4b" strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M6.5 8.5l3-1 1 3-3 1zM19.5 8.5l-3-1-1 3 3 1z" fill="#f4c35a" />
+            </svg>
+          )}
+          Gym<span className="text-brand" style={isDarkMode ? { textShadow: '0 0 18px rgba(249,115,22,.55)' } : undefined}>Genius</span>
         </h1>
         <Sheet>
           <SheetTrigger asChild>
@@ -1000,7 +1023,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
         </Sheet>
       </div>
 
-      <Tabs value={currentTab} onValueChange={setCurrentTab} className="w-full">
+      <Tabs value={currentTab} onValueChange={setCurrentTab} className="relative z-[1] w-full">
         <TabsContent value="Overview">
           <StatsHero metrics={metrics} />
           {/* First Part: Heatmaps and PR Tiles */}

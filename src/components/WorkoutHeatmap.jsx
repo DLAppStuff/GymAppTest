@@ -79,9 +79,9 @@ const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], start
             'linear-gradient(135deg, hsl(var(--brand)) 0 50%, hsl(var(--run)) 50% 100%)',
         };
       } else if (isGymDay) {
-        bgClass = 'bg-brand hover:bg-brand/90 shadow-sm shadow-brand/30';
+        bgClass = 'fx-heat-gym bg-brand hover:bg-brand/90 shadow-sm shadow-brand/30';
       } else if (isRunDay) {
-        bgClass = 'bg-run hover:bg-run/90 shadow-sm shadow-run/30';
+        bgClass = 'fx-heat-run bg-run hover:bg-run/90 shadow-sm shadow-run/30';
       }
 
       days.push(
@@ -90,7 +90,7 @@ const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], start
           style={bgStyle}
           className={`relative aspect-square flex items-center justify-center rounded-lg transition-all duration-200 hover:scale-105 ${bgClass} ${
             currentDate.toDateString() === today.toDateString() && isValidDate
-              ? 'ring-2 ring-brand/60'
+              ? 'fx-heat-today ring-2 ring-brand/60'
               : ''
           }`}
         >
@@ -122,6 +122,9 @@ const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], start
   return (
     <Card className={`${isDarkMode ? 'bg-zinc-800/50 border-zinc-700' : ''} backdrop-blur-sm`}>
       <CardHeader className="pb-0">
+        {isDarkMode && (
+          <p className="text-[10px] uppercase tracking-[0.3em] text-zinc-400">Campaign log</p>
+        )}
         <CardTitle className={`text-base ${isDarkMode ? 'text-zinc-100' : ''}`}>
           {startDate.toLocaleString('default', { month: 'long', year: 'numeric' })}
         </CardTitle>
