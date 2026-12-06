@@ -1,28 +1,14 @@
 import React, { useMemo } from 'react';
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-} from 'chart.js';
-import { Line } from 'react-chartjs-2';
+import { ResponsiveContainer, ComposedChart, Area, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { format } from 'date-fns';
-import { fxTooltip } from './fx/chartTheme';
+import { SEMANTIC, chartChrome, signColor } from '../lib/palette';
+import { axisProps, TipBox, TipRow, Chip, Empty } from './charts/parts';
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
-
+// One clean progress chart per exercise (and for body weight), in the
+// MoneyGenius style: a glowing ember line with a soft fill for the main value,
+// faint ember bars behind it for the secondary value (volume / total reps),
+// and gold dots on every new record. Props are unchanged from the old
+// Chart.js version, so App.js needs no changes.
 const ExerciseCharts = ({
   weightData,
   volumeData,
@@ -36,122 +22,112 @@ const ExerciseCharts = ({
   secondaryLabel = 'Volume',
   secondaryAxisLabel = 'Volume (kg)',
 }) => {
-  const getMaxValue = (data, key = 'weight') => {
-    if (!data || data.length === 0) return 0;
-    const max = Math.max(...data.map(d => d[key]));
-    return Math.ceil(max * 1.1); // Add 10% padding
+  const c = chartChrome(isDarkMode);
+  const unit = unitOf(primaryAxisLabel);
+  const secondaryUnit = unitOf(secondaryAxisLabel);
+  // Body weight going up is not a "record", so only lifts get gold PR dots.
+  const showRecords = !hideVolume;
+
+  const rows = useMemo(() => {
+    // Body-weight history spans years, so append a minimalist 2-digit year (e.g. "Jun 13 '26").
+    const fmt = (d) => format(new Date(d), showYear ? "MMM d ''yy" : 'MMM d');
+    const primary = new Map(weightData.map((d) => [d.date, d[primaryKey]]));
+    const secondary = new Map((hideVolume ? [] : volumeData).map((d) => [d.date, d[secondaryKey]]));
+    const dates = [...new Set([...primary.keys(), ...secondary.keys()])].sort();
+    let best = -Infinity;
+    return dates.map((date) => {
+      const p = primary.get(date);
+      const isRecord = p != null && best !== -Infinity && p > best;
+      if (p != null && p > best) best = p;
+      return { date: fmt(date), p: p ?? null, s: secondary.get(date) ?? null, isRecord };
+    });
+  }, [weightData, volumeData, hideVolume, showYear, primaryKey, secondaryKey]);
+
+  const withP = rows.filter((r) => r.p != null);
+  if (!withP.length) return <Empty text="Log a few sessions to see your progress." />;
+
+  const first = withP[0].p;
+  const latest = withP[withP.length - 1].p;
+  const best = Math.max(...withP.map((r) => r.p));
+  const change = round1(latest - first);
+  const lastIndex = rows.lastIndexOf(withP[withP.length - 1]);
+
+  const dot = (props) => {
+    const { cx, cy, index, payload } = props;
+    if (cx == null || cy == null || payload.p == null) return <g key={`d-${index}`} />;
+    if (index === lastIndex) {
+      return <circle key={`d-${index}`} cx={cx} cy={cy} r={4.5} fill={SEMANTIC.strength} stroke={c.tooltipBg} strokeWidth={2} />;
+    }
+    if (showRecords && payload.isRecord) {
+      return <circle key={`d-${index}`} className="gg-record-dot" cx={cx} cy={cy} r={3.5} fill={SEMANTIC.record} stroke={c.tooltipBg} strokeWidth={1.5} />;
+    }
+    return <g key={`d-${index}`} />;
   };
 
-  const chartData = useMemo(() => {
-    // Body-weight history spans years, so append a minimalist 2-digit year (e.g.
-    // "Jun 13 '26"). The escaped '' renders a literal apostrophe before yy.
-    const formatDate = (dateStr) => format(new Date(dateStr), showYear ? "MMM d ''yy" : 'MMM d');
-
-    // Get unique dates and sort them
-    const dates = [...new Set([
-      ...weightData.map(d => d.date),
-      ...(!hideVolume ? volumeData.map(d => d.date) : [])
-    ])].sort();
-
-    // Create datasets
-    return {
-      labels: dates.map(formatDate),
-      datasets: [
-        {
-          label: primaryLabel,
-          data: dates.map(date => {
-            const point = weightData.find(d => d.date === date);
-            return point ? point[primaryKey] : null;
-          }),
-          borderColor: isDarkMode ? '#f97316' : '#ea580c',
-          backgroundColor: isDarkMode ? '#f97316' : '#ea580c',
-          yAxisID: 'y',
-          tension: 0.3,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-        },
-        ...(!hideVolume ? [{
-          label: secondaryLabel,
-          data: dates.map(date => {
-            const point = volumeData.find(d => d.date === date);
-            return point ? point[secondaryKey] : null;
-          }),
-          borderColor: isDarkMode ? '#f4c35a' : '#52525b',
-          backgroundColor: isDarkMode ? '#f4c35a' : '#52525b',
-          yAxisID: 'y1',
-          tension: 0.3,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-        }] : []),
-      ],
-    };
-  }, [weightData, volumeData, isDarkMode, hideVolume, showYear, primaryKey, primaryLabel, secondaryKey, secondaryLabel]);
-
-  const chartOptions = {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: {
-      mode: 'index',
-      intersect: false,
-    },
-    plugins: {
-      legend: {
-        display: false,
-      },
-      tooltip: {
-        mode: 'index',
-        intersect: false,
-        ...fxTooltip(isDarkMode),
-      },
-    },
-    scales: {
-      y: {
-        type: 'linear',
-        display: true,
-        position: 'left',
-        title: {
-          display: true,
-          text: primaryAxisLabel,
-          color: isDarkMode ? '#d9c9b2' : '#27272a',
-        },
-        max: getMaxValue(weightData, primaryKey),
-        grid: {
-          color: isDarkMode ? 'rgba(244,195,90,0.10)' : '#e4e4e7',
-        },
-        ticks: {
-          color: isDarkMode ? '#d9c9b2' : '#27272a',
-        },
-      },
-      ...(hideVolume ? {} : {
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          title: {
-            display: true,
-            text: secondaryAxisLabel,
-            color: isDarkMode ? '#c9b8a6' : '#52525b',
-          },
-          grid: {
-            drawOnChartArea: false,
-          },
-          ticks: {
-            color: isDarkMode ? '#c9b8a6' : '#52525b',
-          },
-        },
-      }),
-      x: {
-        grid: {
-          color: isDarkMode ? 'rgba(244,195,90,0.10)' : '#e4e4e7',
-        },
-        ticks: {
-          color: isDarkMode ? '#d9c9b2' : '#27272a',
-        },
-      },
-    },
-  };
-
-  return <Line options={chartOptions} data={chartData} />;
+  return (
+    <div className="flex h-full flex-col">
+      <div className="mb-2 flex flex-wrap gap-1.5">
+        <Chip color={SEMANTIC.strength} label="Latest" value={`${fmtNum(latest)} ${unit}`} />
+        {showRecords && <Chip color={SEMANTIC.record} label="Best" value={`${fmtNum(best)} ${unit}`} />}
+        {withP.length > 1 && (
+          <Chip color={signColor(change)} label="Since start" value={`${change > 0 ? '+' : ''}${fmtNum(change)} ${unit}`} />
+        )}
+      </div>
+      <div className="min-h-0 flex-1">
+        <ResponsiveContainer width="100%" height="100%">
+          <ComposedChart data={rows} margin={{ top: 8, right: 6, left: -18, bottom: 0 }}>
+            <defs>
+              <linearGradient id={`gg-fill-${primaryKey}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={SEMANTIC.strength} stopOpacity={0.42} />
+                <stop offset="100%" stopColor={SEMANTIC.strength} stopOpacity={0.02} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid stroke={c.grid} vertical={false} />
+            <XAxis dataKey="date" {...axisProps(c)} minTickGap={22} />
+            <YAxis yAxisId="p" {...axisProps(c)} width={44} domain={['auto', 'auto']} />
+            {!hideVolume && <YAxis yAxisId="s" orientation="right" hide domain={[0, (max) => max * 2.2]} />}
+            <Tooltip
+              content={<Tip c={c} primaryLabel={primaryLabel} secondaryLabel={secondaryLabel} unit={unit} secondaryUnit={secondaryUnit} showRecords={showRecords} />}
+              cursor={{ stroke: c.tooltipBorder }}
+            />
+            {!hideVolume && (
+              <Bar yAxisId="s" dataKey="s" fill={SEMANTIC.strengthSoft} radius={[4, 4, 0, 0]} maxBarSize={18} isAnimationActive={false} />
+            )}
+            <Area
+              yAxisId="p"
+              type="monotone"
+              dataKey="p"
+              connectNulls
+              stroke={SEMANTIC.strength}
+              strokeWidth={2.5}
+              fill={`url(#gg-fill-${primaryKey})`}
+              className="gg-hero-line"
+              dot={dot}
+              activeDot={{ r: 5, fill: SEMANTIC.strength, stroke: c.tooltipBg, strokeWidth: 2 }}
+              isAnimationActive={false}
+            />
+          </ComposedChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
 };
 
-export default ExerciseCharts; 
+function Tip({ active, payload, c, primaryLabel, secondaryLabel, unit, secondaryUnit, showRecords }) {
+  if (!active || !payload?.length) return null;
+  const r = payload[0].payload;
+  return (
+    <TipBox c={c}>
+      <p className="mb-1 font-semibold">{r.date}</p>
+      {showRecords && r.isRecord && <p className="mb-1 font-semibold" style={{ color: SEMANTIC.record }}>★ New record</p>}
+      {r.p != null && <TipRow color={SEMANTIC.strength} label={primaryLabel} value={`${fmtNum(r.p)} ${unit}`} bold />}
+      {r.s != null && <TipRow color={SEMANTIC.strengthSoft} label={secondaryLabel} value={`${fmtNum(r.s)} ${secondaryUnit}`} />}
+    </TipBox>
+  );
+}
+
+const unitOf = (axisLabel) => (/kg/i.test(axisLabel) ? 'kg' : /reps/i.test(axisLabel) ? 'reps' : '');
+const round1 = (n) => Math.round(n * 10) / 10;
+const fmtNum = (n) => round1(n).toLocaleString('de-CH');
+
+export default ExerciseCharts;

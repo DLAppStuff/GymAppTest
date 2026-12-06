@@ -225,8 +225,14 @@
 .fx-divider::before { background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.6)); }
 .fx-divider::after { background: linear-gradient(90deg, rgba(249, 115, 22, 0.6), transparent); }
 
-/* ---------- Charts (Chart.js draws on canvas; colours set in JS) -------- */
-.fx canvas { filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.12)); }
+/* ---------- Charts (Recharts, same style as MoneyGenius) ---------------- */
+/* Only the main line glows; bars, grid and axes stay quiet. */
+.fx .gg-hero-line .recharts-area-curve { filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.6)); }
+.fx .gg-km-line .recharts-line-curve { filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.55)); }
+.fx .gg-record-dot { filter: drop-shadow(0 0 4px rgba(244, 195, 90, 0.9)); }
+.fx .recharts-tooltip-cursor { stroke: rgba(244, 195, 90, 0.35); }
+/* Record counts (PR tiles) shine in gold. */
+.fx .gg-record { text-shadow: 0 0 14px rgba(244, 195, 90, 0.45); }
 
 /* ---------- Ambient embers ----------------------------------------------- */
 .fx-embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }

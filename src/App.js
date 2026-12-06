@@ -15,6 +15,7 @@ import BottomNav from './components/BottomNav';
 import CategoryBalance from './components/CategoryBalance';
 import RunningStats from './components/RunningStats';
 import MonthlyTrends from './components/MonthlyTrends';
+import { SEMANTIC, signColor } from './lib/palette';
 import {
   Sheet,
   SheetContent,
@@ -1057,7 +1058,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                     <CardTitle className={`text-base ${isDarkMode ? 'text-zinc-100' : ''}`}>New PRs Past Month</CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className={`text-2xl font-bold ${isDarkMode ? 'text-zinc-100' : ''}`}>{metrics.newPRsPastMonth}</p>
+                    <p className="gg-record flex items-center gap-2 text-2xl font-bold tabular-nums" style={{ color: SEMANTIC.record }}><Trophy size={18} />{metrics.newPRsPastMonth}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -1089,7 +1090,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                     <CardTitle className={`text-base ${isDarkMode ? 'text-zinc-100' : ''}`}>New PRs This Month</CardTitle>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className={`text-2xl font-bold ${isDarkMode ? 'text-zinc-100' : ''}`}>{metrics.newPRsThisMonth}</p>
+                    <p className="gg-record flex items-center gap-2 text-2xl font-bold tabular-nums" style={{ color: SEMANTIC.record }}><Trophy size={18} />{metrics.newPRsThisMonth}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -1142,7 +1143,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                           <span className={`font-medium ${isDarkMode ? 'text-zinc-100' : ''}`}>{pr.exerciseName}</span>
                           <div className="flex items-center gap-2">
                             <span className={isDarkMode ? 'text-zinc-100' : ''}>{Number(pr.weight)} {pr.isBodyweight ? 'reps' : 'kg'}</span>
-                            <span className="text-green-500">+{Number(pr.surplus)} {pr.isBodyweight ? 'reps' : 'kg'}</span>
+                            <span className="tabular-nums" style={{ color: SEMANTIC.growth }}>+{Number(pr.surplus)} {pr.isBodyweight ? 'reps' : 'kg'}</span>
                           </div>
                         </div>
                       ))}
@@ -1160,8 +1161,8 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
               <CardContent>
                 <div className="space-y-4">
                   {/* Input Section */}
-                  <div className="flex items-end gap-4">
-                    <div className="flex-1">
+                  <div className="flex items-end gap-2">
+                    <div className="min-w-0 flex-1">
                       <Label htmlFor="weight">Weight</Label>
                       <Input
                         id="weight"
@@ -1173,7 +1174,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                         placeholder="Enter weight..."
                       />
                     </div>
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-[1.4]">
                       <Label htmlFor="weightDate">Date</Label>
                       <Input
                         id="weightDate"
@@ -1185,7 +1186,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                     </div>
                     <Button 
                       onClick={handleAddWeight}
-                      className={isDarkMode ? 'bg-zinc-700 hover:bg-zinc-600' : ''}
+                      className={`shrink-0 px-3 ${isDarkMode ? 'bg-zinc-700 text-white hover:bg-zinc-600' : ''}`}
                       disabled={!newWeight || !weightDate}
                     >
                       Add Weight
@@ -1194,7 +1195,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
 
                   {/* Metrics Section */}
                   {bodyWeights.length > 0 && (
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-3 gap-2">
                       {(() => {
                         const metrics = getWeightMetrics();
                         if (!metrics) return null;
@@ -1202,7 +1203,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                           <>
                             <Card className={isDarkMode ? 'bg-zinc-700 border-zinc-600' : 'bg-zinc-50'}>
                               <CardHeader className="p-2">
-                                <CardTitle className={`text-xs ${isDarkMode ? 'text-zinc-100' : ''}`}>
+                                <CardTitle className={`text-xs leading-tight break-words ${isDarkMode ? 'text-zinc-100' : ''}`}>
                                   Latest Weight
                                 </CardTitle>
                                 <CardDescription className={`text-base font-bold mt-0.5 ${isDarkMode ? 'text-zinc-100' : ''}`}>
@@ -1212,7 +1213,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                             </Card>
                             <Card className={isDarkMode ? 'bg-zinc-700 border-zinc-600' : 'bg-zinc-50'}>
                               <CardHeader className="p-2">
-                                <CardTitle className={`text-xs ${isDarkMode ? 'text-zinc-100' : ''}`}>
+                                <CardTitle className={`text-xs leading-tight break-words ${isDarkMode ? 'text-zinc-100' : ''}`}>
                                   Weekly Average
                                 </CardTitle>
                                 <CardDescription className={`text-base font-bold mt-0.5 ${isDarkMode ? 'text-zinc-100' : ''}`}>
@@ -1222,14 +1223,12 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                             </Card>
                             <Card className={isDarkMode ? 'bg-zinc-700 border-zinc-600' : 'bg-zinc-50'}>
                               <CardHeader className="p-2">
-                                <CardTitle className={`text-xs ${isDarkMode ? 'text-zinc-100' : ''}`}>
+                                <CardTitle className={`text-xs leading-tight break-words ${isDarkMode ? 'text-zinc-100' : ''}`}>
                                   14-Day Change
                                 </CardTitle>
                                 <CardDescription className={`text-base font-bold mt-0.5 ${
-                                  metrics.twoWeekChange > 0 ? 'text-green-500' : 
-                                  metrics.twoWeekChange < 0 ? 'text-red-500' : 
                                   isDarkMode ? 'text-zinc-100' : ''
-                                }`}>
+                                } tabular-nums`} style={{ color: signColor(metrics.twoWeekChange) }}>
                                   {metrics.twoWeekChange > 0 ? '+' : ''}{metrics.twoWeekChange} kg
                                 </CardDescription>
                               </CardHeader>
@@ -1710,7 +1709,7 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                   <Button
                     type="button"
                     variant={!newExercise.isBodyweight ? 'default' : 'outline'}
-                    className={`flex-1 ${!newExercise.isBodyweight && isDarkMode ? 'bg-zinc-700 hover:bg-zinc-600' : ''} ${newExercise.isBodyweight && isDarkMode ? 'border-zinc-600 hover:bg-zinc-700' : ''}`}
+                    className={`flex-1 ${!newExercise.isBodyweight && isDarkMode ? 'bg-zinc-700 text-white hover:bg-zinc-600' : ''} ${newExercise.isBodyweight && isDarkMode ? 'border-zinc-600 hover:bg-zinc-700' : ''}`}
                     onClick={() => setNewExercise(prev => ({ ...prev, isBodyweight: false }))}
                   >
                     Weighted
@@ -1718,14 +1717,14 @@ const GymTrackerV3 = ({ userId, onSignOut }) => {
                   <Button
                     type="button"
                     variant={newExercise.isBodyweight ? 'default' : 'outline'}
-                    className={`flex-1 ${newExercise.isBodyweight && isDarkMode ? 'bg-zinc-700 hover:bg-zinc-600' : ''} ${!newExercise.isBodyweight && isDarkMode ? 'border-zinc-600 hover:bg-zinc-700' : ''}`}
+                    className={`flex-1 ${newExercise.isBodyweight && isDarkMode ? 'bg-zinc-700 text-white hover:bg-zinc-600' : ''} ${!newExercise.isBodyweight && isDarkMode ? 'border-zinc-600 hover:bg-zinc-700' : ''}`}
                     onClick={() => setNewExercise(prev => ({ ...prev, isBodyweight: true }))}
                   >
                     Bodyweight
                   </Button>
                 </div>
                 <div className="flex gap-2">
-                  <Button type="submit" className={`flex-1 ${isDarkMode ? 'bg-zinc-700 hover:bg-zinc-600' : ''}`}>Add</Button>
+                  <Button type="submit" className={`flex-1 ${isDarkMode ? 'bg-zinc-700 text-white hover:bg-zinc-600' : ''}`}>Add</Button>
                   <Button 
                     type="button" 
                     variant="outline" 
