@@ -1,22 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#27272a"/>
-      <stop offset="1" stop-color="#18181b"/>
+    <radialGradient id="bg" cx="50%" cy="58%" r="75%">
+      <stop offset="0" stop-color="#6b2408"/>
+      <stop offset="0.42" stop-color="#2a1210"/>
+      <stop offset="1" stop-color="#0b0a10"/>
+    </radialGradient>
+    <radialGradient id="heat" cx="50%" cy="55%" r="40%">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f97316"/>
+      <stop offset="0.6" stop-color="#fb923c" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9b8"/>
+      <stop offset="0.4" stop-color="#f4c35a"/>
+      <stop offset="0.75" stop-color="#e07a1f"/>
+      <stop offset="1" stop-color="#8a3510"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1c9"/><stop offset="0.5" stop-color="#d9a441"/><stop offset="1" stop-color="#7a4a14"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="flame2" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#c2410c"/><stop offset="0.55" stop-color="#f97316"/><stop offset="1" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fb923c"/><stop offset="0.6" stop-color="#fde68a"/><stop offset="1" stop-color="#fff7e0"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <g fill="#f59e0b">
-    <!-- center handle -->
-    <rect x="204" y="242" width="104" height="28" rx="14"/>
-    <!-- grip collars -->
-    <rect x="186" y="228" width="18" height="56" rx="8"/>
-    <rect x="308" y="228" width="18" height="56" rx="8"/>
-    <!-- inner plates (largest, nearest the grip) -->
-    <rect x="150" y="166" width="36" height="180" rx="16"/>
-    <rect x="326" y="166" width="36" height="180" rx="16"/>
-    <!-- outer plates (smaller, at the ends) -->
-    <rect x="120" y="191" width="30" height="130" rx="13"/>
-    <rect x="362" y="191" width="30" height="130" rx="13"/>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="560" r="420" fill="url(#heat)"/>
+  <circle cx="512" cy="512" r="392" fill="none" stroke="#c99a45" stroke-opacity="0.45" stroke-width="6"/>
+  <circle cx="512" cy="512" r="372" fill="none" stroke="#f97316" stroke-opacity="0.2" stroke-width="3"/>
+  <g transform="translate(0,44)">
+  <!-- forge flame rising behind the dumbbell -->
+  <g filter="url(#glow)">
+    <path d="M512 168 C548 250 640 300 646 400 C652 480 600 548 512 556 C424 548 372 480 378 400 C382 340 420 310 440 262 C452 300 470 320 490 330 C478 270 488 218 512 168Z" fill="url(#flame2)"/>
+    <path d="M512 300 C536 350 584 380 584 440 C584 500 552 532 512 536 C472 532 440 500 440 448 C440 410 462 390 476 362 C484 390 496 400 506 404 C500 368 500 336 512 300Z" fill="url(#core)"/>
+  </g>
+  <!-- sparks -->
+  <g fill="#ffb877">
+    <circle cx="300" cy="330" r="7" opacity="0.9"/><circle cx="740" cy="300" r="6" opacity="0.85"/>
+    <circle cx="770" cy="420" r="4" opacity="0.7"/><circle cx="262" cy="450" r="5" opacity="0.7"/>
+    <circle cx="690" cy="220" r="4" opacity="0.6"/><circle cx="345" cy="235" r="4" opacity="0.6"/>
+  </g>
+  <!-- dumbbell -->
+  <g filter="url(#glow)">
+    <rect x="300" y="578" width="424" height="44" rx="14" fill="url(#bar)"/>
+    <rect x="236" y="500" width="76" height="200" rx="22" fill="url(#metal)"/>
+    <rect x="300" y="530" width="52" height="140" rx="16" fill="url(#metal)"/>
+    <rect x="188" y="560" width="56" height="80" rx="14" fill="url(#metal)"/>
+    <rect x="712" y="500" width="76" height="200" rx="22" fill="url(#metal)"/>
+    <rect x="672" y="530" width="52" height="140" rx="16" fill="url(#metal)"/>
+    <rect x="780" y="560" width="56" height="80" rx="14" fill="url(#metal)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.35">
+    <rect x="248" y="512" width="16" height="176" rx="8"/><rect x="724" y="512" width="16" height="176" rx="8"/>
+    <rect x="310" y="582" width="404" height="10" rx="5"/>
+  </g>
   </g>
 </svg>
