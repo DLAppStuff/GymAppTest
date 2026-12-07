@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { Plus, Trophy, ArrowUpCircle, Repeat, PauseCircle, Sparkles, Check } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Plus, Trophy, ArrowUpCircle, Repeat, PauseCircle, Sparkles, Check, Search, X } from 'lucide-react';
 import Sparkline from '../components/lift/Sparkline';
 import { sessionsOf, liftRecords, overloadHint, round1 } from '../lib/lifts';
 import { relativeDay, monthRange, inRange } from '../lib/dates';
@@ -62,6 +62,10 @@ export default function LiftCategory({ category, data, today, onOpen, onAdd }) {
     .map(([n, e]) => ({ name: n, exercise: e, last: e.sets.length ? e.sets[e.sets.length - 1].date : '' }))
     .sort((a, b) => b.last.localeCompare(a.last) || a.name.localeCompare(b.name)), [data.exercises, category]);
 
+  const [query, setQuery] = useState('');
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = words.length ? list.filter(({ name }) => words.every((w) => name.toLowerCase().includes(w))) : list;
+
   const month = monthRange(today);
   const setsThisMonth = list.reduce((n, { exercise }) => n + exercise.sets.filter((s) => inRange(s.date, month.start, month.end)).length, 0);
 
@@ -73,8 +77,37 @@ export default function LiftCategory({ category, data, today, onOpen, onAdd }) {
           {list.length} exercise{list.length === 1 ? '' : 's'} · {setsThisMonth} sets this month
         </p>
       </div>
+      {list.length > 0 && (
+        <div className="fx-search relative mb-3">
+          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => e.key === 'Escape' && setQuery('')}
+            placeholder={`Search ${category.toLowerCase()} exercises`}
+            aria-label={`Search ${category} exercises`}
+            autoComplete="off"
+            enterKeyHint="search"
+            className="h-9 w-full rounded-full border border-border bg-black/25 pl-9 pr-9 text-sm outline-none placeholder:text-muted-foreground focus:border-[rgba(249,115,22,0.6)] [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+            >
+              <X size={15} />
+            </button>
+          )}
+        </div>
+      )}
+      {words.length > 0 && !shown.length && (
+        <p className="mb-3 text-center text-sm text-muted-foreground">No {category.toLowerCase()} exercise matches “{query.trim()}”.</p>
+      )}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {list.map(({ name, exercise }) => (
+        {shown.map(({ name, exercise }) => (
           <ExerciseTile key={name} name={name} exercise={exercise} today={today} onOpen={() => onOpen(name)} />
         ))}
         <button
