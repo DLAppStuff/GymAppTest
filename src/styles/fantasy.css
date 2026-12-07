@@ -349,3 +349,102 @@
   .fx *, .fx *::before, .fx *::after { animation: none !important; transition: none !important; }
   .fx-embers, .fx-ripple, .fx-spark, .fx-ember-shot, .fx-burst-banner { display: none !important; }
 }
+
+/* ==========================================================================
+   v2 additions: workout mode, exercise pages, rest timer, toasts, moments
+   ========================================================================== */
+
+/* Main call to action inside the Forge hero */
+.fx .fx-cta {
+  color: #1b0d05;
+  background: linear-gradient(180deg, #ffb877, #f97316 55%, #c2410c);
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.06em;
+}
+.fx .fx-cta:active { transform: scale(0.98); }
+
+/* Segmented switch */
+.fx .fx-seg-active {
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.32), rgba(249, 115, 22, 0.1));
+  box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.5), 0 0 12px rgba(249, 115, 22, 0.2);
+}
+
+/* Full-screen pages */
+.fx .fx-page { animation: fx-page-in 0.28s ease-out both; }
+.fx .fx-page-head {
+  background: linear-gradient(180deg, rgba(11, 10, 16, 0.96) 70%, rgba(11, 10, 16, 0));
+  backdrop-filter: blur(8px);
+}
+@keyframes fx-page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Exercise tiles */
+.fx .fx-tile { transition: transform 0.15s, box-shadow 0.25s; }
+.fx .fx-tile:active { transform: scale(0.97); }
+.fx .fx-tile:hover { box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 10px 30px rgba(0, 0, 0, 0.45); }
+
+/* Steppers and set chips */
+.fx .fx-stepper:focus-within { border-color: var(--fx-ember); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18); }
+.fx .fx-setchip:active { transform: scale(0.95); }
+
+/* Workout-in-progress bar */
+.fx .fx-workout-bar {
+  background: linear-gradient(180deg, #2a1410, #170e12);
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 0 24px rgba(249, 115, 22, 0.25), 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Rest timer pill */
+.fx-rest-chip { background: rgba(20, 15, 26, 0.95); color: #ffe3c2; backdrop-filter: blur(8px); }
+.fx-rest-done { animation: fx-rest-pulse 1.2s ease-in-out infinite; }
+@keyframes fx-rest-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(52, 199, 123, 0.6); } 50% { box-shadow: 0 0 0 10px rgba(52, 199, 123, 0); } }
+
+/* Toasts */
+.fx .fx-toast {
+  background: linear-gradient(180deg, #1f1828, #120e18) !important;
+  border: 1px solid rgba(201, 154, 69, 0.45) !important;
+  color: var(--fx-parchment) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}
+.fx .fx-toast [data-button] { background: linear-gradient(180deg, #fb923c, #c2410c) !important; color: #1b0d05 !important; font-weight: 600; }
+
+/* Milestone moments (same scene as MoneyGenius, in forge colours) */
+.moment-backdrop {
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 40%, rgba(82, 34, 14, 0.75), rgba(8, 5, 6, 0.94));
+  backdrop-filter: blur(6px);
+  animation: moment-fade 0.35s ease both;
+}
+.moment-backdrop .fx-display { font-family: 'Cinzel', Georgia, serif; }
+.moment-card {
+  background: linear-gradient(160deg, #3a1a0e 0%, #1d1014 55%, #120c12 100%);
+  border: 1px solid rgba(217, 164, 65, 0.55);
+  box-shadow: 0 0 80px rgba(249, 115, 22, 0.25), 0 0 0 5px rgba(11, 10, 16, 0.5), inset 0 0 0 1px rgba(244, 195, 90, 0.15);
+  animation: moment-in 0.6s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+.moment-rays {
+  position: absolute; left: 50%; top: 70px; width: 520px; height: 520px; margin: -260px 0 0 -260px;
+  background: repeating-conic-gradient(from 0deg, rgba(244, 195, 90, 0.13) 0deg 8deg, transparent 8deg 24deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: moment-spin 18s linear infinite;
+  pointer-events: none;
+}
+.moment-crown {
+  color: #3a1a0e;
+  background: radial-gradient(circle at 35% 30%, #fff1c9, #f4c35a 45%, #b9822a);
+  box-shadow: 0 0 40px rgba(244, 195, 90, 0.7), inset 0 -4px 10px rgba(0, 0, 0, 0.25);
+  animation: moment-crown 0.9s 0.15s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.moment-amount {
+  background: linear-gradient(180deg, #fff1c9, #e0a83f);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(244, 195, 90, 0.45));
+  animation: moment-rise 0.7s 0.35s ease both;
+}
+.moment-btn-gold { color: #3a1a0e; background: linear-gradient(180deg, #ffe39a, #e0a83f); box-shadow: 0 0 20px rgba(244, 195, 90, 0.35); }
+@keyframes moment-fade { from { opacity: 0; } }
+@keyframes moment-in { from { opacity: 0; transform: scale(0.8) translateY(20px); } }
+@keyframes moment-crown { from { opacity: 0; transform: scale(0.2) rotate(-25deg); } }
+@keyframes moment-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes moment-spin { to { transform: rotate(360deg); } }

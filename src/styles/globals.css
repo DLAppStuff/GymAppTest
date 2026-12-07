@@ -107,7 +107,7 @@ html {
 /* Space reserved at the bottom of scrollable content so the fixed bottom
    nav (≈64px) plus the iOS home indicator never cover the last items. */
 .content-pad-bottom {
-  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(11rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* Hide scrollbars on horizontally scrolling nav/strip elements. */

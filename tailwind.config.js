@@ -4,9 +4,6 @@ module.exports = {
   content: [
 	"./src/**/*.{js,jsx,ts,tsx}",
 "./public/index.html",
-    // 1) Add the shadcn/ui paths:
-    "./node_modules/@shadcn/ui/components/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@shadcn/ui/lib/**/*.{js,ts,jsx,tsx}",
 "./src/styles/globals.css"
 ],
   prefix: "",

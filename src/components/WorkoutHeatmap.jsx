@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
 
-const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], startDate, endDate, isDarkMode, isCurrentMonth }) => {
+const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], startDate, isDarkMode = true }) => {
   const getDaysInMonth = (date) => {
     return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
   };

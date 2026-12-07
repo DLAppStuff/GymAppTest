@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { ResponsiveContainer, ComposedChart, Area, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { format } from 'date-fns';
+import { parseISODate } from '../lib/dates';
 import { SEMANTIC, chartChrome, signColor } from '../lib/palette';
 import { axisProps, TipBox, TipRow, Chip, Empty } from './charts/parts';
 
@@ -12,7 +13,7 @@ import { axisProps, TipBox, TipRow, Chip, Empty } from './charts/parts';
 const ExerciseCharts = ({
   weightData,
   volumeData,
-  isDarkMode,
+  isDarkMode = true,
   hideVolume = false,
   showYear = false,
   primaryKey = 'weight',
@@ -30,7 +31,7 @@ const ExerciseCharts = ({
 
   const rows = useMemo(() => {
     // Body-weight history spans years, so append a minimalist 2-digit year (e.g. "Jun 13 '26").
-    const fmt = (d) => format(new Date(d), showYear ? "MMM d ''yy" : 'MMM d');
+    const fmt = (d) => format(parseISODate(d), showYear ? "MMM d ''yy" : 'MMM d');
     const primary = new Map(weightData.map((d) => [d.date, d[primaryKey]]));
     const secondary = new Map((hideVolume ? [] : volumeData).map((d) => [d.date, d[secondaryKey]]));
     const dates = [...new Set([...primary.keys(), ...secondary.keys()])].sort();

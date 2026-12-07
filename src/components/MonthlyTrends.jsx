@@ -11,7 +11,7 @@ const KM = '#7dd3fc';
 // rounded bars (left axis, sessions) and run distance as a glowing line
 // (hidden right axis, km). `data` comes from getMonthlyTrends() in App.js:
 // [{ label, workouts, runs, km, activities }].
-export default function MonthlyTrends({ data, isDarkMode }) {
+export default function MonthlyTrends({ data, isDarkMode = true }) {
   const c = chartChrome(isDarkMode);
   const hasData = data.some((d) => d.workouts || d.runs || d.km || d.activities);
   const now = data[data.length - 1] || {};
