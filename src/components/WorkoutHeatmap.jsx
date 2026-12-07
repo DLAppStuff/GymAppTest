@@ -41,15 +41,16 @@ const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], start
       days.push(
         <div
           key={`empty-${i}`}
-          className="aspect-square rounded-lg"
-        />
+          className="aspect-square flex items-center justify-center rounded-lg"
+        >
+          <span className="invisible text-xs">0</span>
+        </div>
       );
     }
 
-    // Always generate 31 days
-    for (let i = 1; i <= 31; i++) {
-      const isValidDate = i <= daysInMonth;
-      
+    for (let i = 1; i <= daysInMonth; i++) {
+      const isValidDate = true;
+
       // Create date string in YYYY-MM-DD format directly without using Date object
       // This avoids timezone issues
       const year = startDate.getFullYear();
@@ -113,6 +114,20 @@ const WorkoutHeatmap = ({ workoutDates, runDates = [], activityDates = [], start
               className="pointer-events-none absolute inset-0 rounded-lg border-2 border-activity"
             />
           )}
+        </div>
+      );
+    }
+
+    // Pad to a fixed 6-week grid (42 cells) so every month's card has the same
+    // height and side-by-side calendars stay aligned.
+    for (let i = days.length; i < 42; i++) {
+      days.push(
+        <div
+          key={`pad-${i}`}
+          aria-hidden
+          className="aspect-square flex items-center justify-center rounded-lg"
+        >
+          <span className="invisible text-xs">0</span>
         </div>
       );
     }
